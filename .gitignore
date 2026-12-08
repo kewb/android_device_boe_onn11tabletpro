@@ -1,0 +1,19 @@
+# keys: never committed. scripts/v2-build.sh stages the AVB key (or a placeholder)
+# into a synced checkout of this tree as avb_key.pem / AVB_KEY_NOT_SET.pem.
+*.pem
+*.key
+
+# images, archives, binaries: blobs belong in android_vendor_boe_onn11tabletpro
+*.img
+*.zip
+*.lz4
+*.cpio
+*.so
+*.ko
+*.bin
+*.jar
+*.apk
+
+# Python caches (extract-files.py, setup-makefiles.py)
+__pycache__/
+*.pyc
