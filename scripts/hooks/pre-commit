@@ -1,0 +1,11 @@
+#!/bin/bash
+# Reject ELF binaries and anything under recovery/root/vendor.
+# Install: ln -sf ../../scripts/hooks/pre-commit .git/hooks/pre-commit
+fail=0
+while IFS= read -r f; do
+  case "$f" in recovery/root/vendor/*) echo "blocked (vendor blob path): $f"; fail=1; continue;; esac
+  if [ "$(git show ":$f" 2>/dev/null | head -c 4 | od -An -tx1 | tr -d ' \n')" = "7f454c46" ]; then
+    echo "blocked (ELF binary): $f"; fail=1
+  fi
+done < <(git diff --cached --name-only --diff-filter=ACMR)
+exit $fail

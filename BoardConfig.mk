@@ -134,3 +134,14 @@ TW_EXCLUDE_APEX        := true
 TW_EXCLUDE_MTP              := true
 TW_EXCLUDE_DEFAULT_USB_INIT := true
 TW_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true
+
+# fastbootd (adb reboot fastboot lands in TWRP, which hands over to fastbootd)
+TW_INCLUDE_FASTBOOTD := true
+
+# Keep recovery.fstab authoritative: otherwise TWRP re-reads /data and /metadata
+# from the vendor fstab into /etc/additional.fstab and /metadata loses "ro".
+TW_SKIP_ADDITIONAL_FSTAB := true
+
+# A14 installs hwservicemanager in system_ext; TWRP's relink list still looks in
+# system/bin, so HIDL (boot HAL) had no hwservicemanager in recovery.
+TW_RECOVERY_ADDITIONAL_RELINK_BINARY_FILES += $(TARGET_OUT_SYSTEM_EXT_EXECUTABLES)/hwservicemanager

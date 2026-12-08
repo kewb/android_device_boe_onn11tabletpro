@@ -1,0 +1,10 @@
+<!-- Recovery-only device manifest. libvintf reads /vendor/etc/vintf/manifest/
+     fragments (health) only when this base file exists. target-level 7 = vendor
+     API 33. Boot HAL: TWRP's android.hardware.boot@1.2-service + QTI impl. -->
+<manifest version="1.0" type="device" target-level="7">
+    <hal format="hidl">
+        <name>android.hardware.boot</name>
+        <transport>hwbinder</transport>
+        <fqname>@1.2::IBootControl/default</fqname>
+    </hal>
+</manifest>

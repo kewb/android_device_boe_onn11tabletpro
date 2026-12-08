@@ -4,3 +4,13 @@
 # (test 1, 2026-12-08). The recovery policy also denies init `setenforce`, so an rc write
 # cannot be used instead.
 permissive recovery;
+
+# Daemons that init starts from the unlabeled ramdisk (rootfs): their domain
+# transition is denied under enforcing (entrypoint on rootfs). Recovery only.
+permissive logd;
+permissive servicemanager;
+permissive hwservicemanager;
+permissive fastbootd;
+
+# init.recovery.onn11.rc mounts pstore for the previous boot's logs.
+allow init pstorefs:dir mounton;

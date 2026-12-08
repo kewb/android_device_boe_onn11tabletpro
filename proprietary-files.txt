@@ -1,0 +1,28 @@
+# Vendor blobs for TWRP decryption (FBE + metadata) on onn11TabletPro.
+# Never committed: scripts/extract-files.sh copies them from the device's own
+# vendor partition into recovery/root/<path> (gitignored).
+# Closure resolved with readelf on the 2026-12 ColorOS port (vendor 049).
+
+# QSEE
+vendor/bin/qseecomd
+vendor/bin/hw/vendor.qti.hardware.qseecom@1.0-service
+vendor/lib64/libQSEEComAPI.so
+vendor/lib64/libdrmfs.so
+vendor/lib64/libdiag.so
+vendor/lib64/vendor.qti.hardware.qseecom@1.0.so
+
+# KeyMint (AIDL, HAL version 200)
+vendor/bin/hw/android.hardware.security.keymint-service-qti
+vendor/lib64/libqtikeymint.so
+vendor/lib64/libkeymasterdeviceutils.so
+vendor/lib64/libkeymasterutils.so
+vendor/lib64/libkeymaster_messages.so
+vendor/lib64/libqcbor.so
+vendor/lib64/android.hardware.keymaster@3.0.so
+vendor/lib64/android.hardware.keymaster@4.0.so
+vendor/lib64/android.hardware.keymaster@4.1.so
+
+# Gatekeeper (HIDL)
+vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
+vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so
+vendor/lib64/android.hardware.gatekeeper@1.0.so

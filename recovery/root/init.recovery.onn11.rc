@@ -2,6 +2,7 @@
 # Imported from init.recovery.qcom.rc. Read-only: collects logs, writes nothing to the device's partitions.
 
 
+
 on boot
     setprop sys.usb.config adb
     # pstore (ramoops_region with pmsg in the khaje DTB) keeps the previous boot's
@@ -16,3 +17,27 @@ service onn11_lastlogs /system/bin/sh /system/bin/onn11-lastlogs.sh
     disabled
     oneshot
     seclabel u:r:recovery:s0
+
+# With a device VINTF manifest present, IHealth resolves to hwbinder (TWRP's
+# health 2.1 fragment), so the service has to run; its rc has no interface line.
+on property:hwservicemanager.ready=true
+    start health-hal-2-1
+
+# adb <-> fastbootd switching. TWRP sets sys.usb.config "none" and then the new
+# mode back to back, so the "none" teardown in init.rc usually never matches:
+# the old function stays linked as f1, the UDC stays bound, and the new mode
+# never enumerates. Tear down here and restart the daemon so it signals
+# sys.usb.ffs.ready again; init.rc's ffs.ready rule then binds the new function.
+on property:sys.usb.config=fastboot && property:sys.usb.configfs=1
+    stop adbd
+    write /config/usb_gadget/g1/UDC "none"
+    rm /config/usb_gadget/g1/configs/b.1/f1
+    setprop sys.usb.ffs.ready 0
+    restart fastbootd
+
+on property:sys.usb.config=adb && property:sys.usb.configfs=1
+    stop fastbootd
+    write /config/usb_gadget/g1/UDC "none"
+    rm /config/usb_gadget/g1/configs/b.1/f1
+    setprop sys.usb.ffs.ready 0
+    restart adbd

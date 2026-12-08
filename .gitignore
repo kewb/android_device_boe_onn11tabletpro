@@ -12,3 +12,6 @@ out/
 *.pem
 *.key
 *.jar
+
+# extracted vendor blobs (scripts/extract-files.sh): never committed
+recovery/root/vendor/

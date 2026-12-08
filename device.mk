@@ -29,3 +29,21 @@ PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 
 # No kernel in this image (taken from boot_<slot>), so there is no config to check.
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
+# Slot info and switching: QTI boot control HAL (source in Android.bp)
+PRODUCT_PACKAGES += \
+    android.hardware.boot@1.2-impl-qti.recovery
+
+# fastbootd in recovery (adb reboot fastboot)
+PRODUCT_PACKAGES += \
+    android.hardware.fastboot@1.1-impl-mock \
+    fastbootd
+
+# hwservicemanager only registers HALs declared in VINTF; the real vendor
+# manifest is not mounted when TWRP starts.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/vintf/manifest.xml:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/vintf/manifest.xml
+
+# logd aborts without task profiles; TWRP ships them only with TW_INCLUDE_CRYPTO.
+PRODUCT_COPY_FILES += \
+    system/core/libprocessgroup/profiles/task_profiles.json:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/task_profiles.json

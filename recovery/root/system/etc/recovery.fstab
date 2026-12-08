@@ -20,6 +20,16 @@ system_dlkm   /system_dlkm    ext4    ro,barrier=1,discard        wait,slotselec
 odm           /odm            erofs   ro                          wait,slotselect,logical
 odm           /odm            ext4    ro,barrier=1,discard        wait,slotselect,logical
 
+# ColorOS port partitions in super (erofs, slot b only on this device)
+my_product    /my_product      erofs   ro                          wait,slotselect,logical
+my_engineering /my_engineering  erofs   ro                          wait,slotselect,logical
+my_stock      /my_stock        erofs   ro                          wait,slotselect,logical
+my_heytap     /my_heytap       erofs   ro                          wait,slotselect,logical
+my_carrier    /my_carrier      erofs   ro                          wait,slotselect,logical
+my_region     /my_region       erofs   ro                          wait,slotselect,logical
+my_bigball    /my_bigball      erofs   ro                          wait,slotselect,logical
+my_manifest   /my_manifest     erofs   ro                          wait,slotselect,logical
+
 /dev/block/by-name/metadata              /metadata          f2fs    ro,noatime,nosuid,nodev     wait,check,formattable
 /dev/block/bootdevice/by-name/userdata   /data              f2fs    noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier,inlinecrypt  latemount,wait,check,formattable,quota,reservedsize=128M,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0,metadata_encryption=aes-256-xts:wrappedkey_v0,keydirectory=/metadata/vold/metadata_encryption,checkpoint=fs
 /dev/block/bootdevice/by-name/persist    /persist           ext4    ro,noatime,nosuid,nodev,barrier=1   wait
@@ -33,6 +43,15 @@ odm           /odm            ext4    ro,barrier=1,discard        wait,slotselec
 /dev/block/bootdevice/by-name/dtbo        /dtbo        emmc  defaults  slotselect
 /dev/block/bootdevice/by-name/vbmeta      /vbmeta      emmc  defaults  slotselect
 /dev/block/bootdevice/by-name/vbmeta_system /vbmeta_system emmc defaults slotselect
+
+# Firmware and modem state (backup only, never written by TWRP)
+/dev/block/bootdevice/by-name/modem       /modem       emmc  defaults  slotselect
+/dev/block/bootdevice/by-name/dsp         /dsp         emmc  defaults  slotselect
+/dev/block/bootdevice/by-name/bluetooth   /bluetooth   emmc  defaults  slotselect
+/dev/block/bootdevice/by-name/modemst1    /efs1        emmc  defaults  defaults
+/dev/block/bootdevice/by-name/modemst2    /efs2        emmc  defaults  defaults
+/dev/block/bootdevice/by-name/fsg         /fsg         emmc  defaults  defaults
+/dev/block/bootdevice/by-name/fsc         /fsc         emmc  defaults  defaults
 
 # External storage
 /devices/platform/soc/4784000.sdhci/mmc_host*          /external_sd  vfat  defaults  voldmanaged=sdcard1:auto

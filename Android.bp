@@ -1,0 +1,30 @@
+// QTI boot control HAL for recovery, built from source (no vendor blob).
+// TWRP's android.hardware.boot@1.2-service loads it as a passthrough impl;
+// it reads and writes the slot attributes in the GPT (gpt-utils).
+soong_namespace {
+    imports: [
+        "hardware/qcom-caf/bootctrl",
+        "device/qcom/common/gpt-utils",
+    ],
+}
+
+cc_library_static {
+    name: "libgptutils.onn11",
+    defaults: ["libgptutils_defaults"],
+    vendor: true,
+    recovery_available: true,
+}
+
+cc_library {
+    name: "android.hardware.boot@1.2-impl-qti",
+    stem: "android.hardware.boot@1.0-impl-1.2-qti",
+    defaults: ["android.hardware.boot@1.2-impl-qti_defaults"],
+    static_libs: ["libgptutils.onn11"],
+    // device/qcom/common gpt-utils.h predates these; names match this GPT
+    // (xbl_config_b, multiimgoem_b, multiimgqti).
+    cflags: [
+        "-DPTN_XBL_CFG=\"xbl_config\"",
+        "-DPTN_MULTIIMGOEM=\"multiimgoem\"",
+        "-DPTN_MULTIIMGQTI=\"multiimgqti\"",
+    ],
+}
