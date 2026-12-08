@@ -1,10 +1,29 @@
-# onn11TabletPro: V2 device tree (source-built vendor)
+# LineageOS 23.2 device tree: onn. 11 Tablet Pro (BOE 100146660, `onn11TabletPro`)
 
 The V2 vendor for the onn. 11 Tablet Pro (SM6225 khaje/bengal). It is built from
 source on the Lineage 23.2 tree, laid out like the Redmi 15 4G / POCO M7 (`creek`) tree,
 with onn. 049 blobs for the proprietary parts. It replaces the current pile of runtime
 fixes (Magisk module, bind mounts, `service.sh`) with files that live in the images.
 See `docs/decisions/0001-own-kernel-and-a17-bringup.md`, sections 4 and 5.
+
+## Part of the onn11TabletPro project
+
+| Repository | Branch | Contents |
+|---|---|---|
+| [android_manifest](https://github.com/kewb/android_manifest) | lineage-23.2 | local manifest for this LineageOS build |
+| [android_device_boe_onn11tabletpro](https://github.com/kewb/android_device_boe_onn11tabletpro) | lineage-23.2 | this device tree |
+| [android_vendor_boe_onn11tabletpro](https://github.com/kewb/android_vendor_boe_onn11tabletpro) | lineage-23.2 | vendor tree |
+| [android_kernel_boe_sm6225](https://github.com/kewb/android_kernel_boe_sm6225) | lineage-23.2 | kernel source |
+| [onn11tabletpro_firmware_tools](https://github.com/kewb/onn11tabletpro_firmware_tools) | main | firmware tools |
+
+The `lineage-23.2` local manifest places this tree at `device/boe/onn11TabletPro` and the
+vendor tree at `vendor/boe/onn11TabletPro`. The staged K1 kernel
+(`device/boe/onn11TabletPro-kernel`) is not synced: build it from the `kernel` manifest
+and stage it with `scripts/v2-stage-kernel.sh`.
+
+Paths under `scripts/`, `docs/` and `reports/` refer to the project's working repository,
+where this tree was developed (its history is kept here) and where the build and check
+scripts still live.
 
 **Status: host-side only.** Nothing here has been built against a Lineage source sync or
 run on the device. Every generated file comes from a script, and `scripts/v2-regen.sh`
@@ -80,8 +99,9 @@ scripts/v2-check-source-built.py --list device/boe/onn11TabletPro/source-built.t
   --root ~/android/lineage [--targets]
 ```
 
-`v2-build.sh` copies this tree and the staged kernel into the Lineage tree (`rsync`; Soong
-does not follow directory symlinks). Without `ONN11_AVB_KEY` it writes a text placeholder,
+`v2-build.sh` copies the staged kernel into the Lineage tree (`rsync`; Soong does not
+follow directory symlinks). When this tree was synced by `repo` (it is a git checkout),
+it is built in place; otherwise the working repository's copy is rsynced in. Without `ONN11_AVB_KEY` it writes a text placeholder,
 `AVB_KEY_NOT_SET.pem`, into the Lineage copy only, so analysis runs; images signed with it
 are not usable, and test keys are never used.
 
@@ -186,7 +206,7 @@ nothing more. The scripts are left as 049 shipped them.
 
 ## Open items (before any device test)
 
-The device test itself is planned in [docs/v2-device-test.md](../../../docs/v2-device-test.md).
+The device test itself is planned in `docs/v2-device-test.md` (working repository).
 
 1. **Lineage 23.2 source sync.** **Done 2026-12-06**: `~/android/lineage`, 1171 projects,
    124 GB (shallow), with `scripts/v2-lineage-sync.sh` (log at `~/android/lineage-sync.log`).
