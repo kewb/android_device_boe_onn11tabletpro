@@ -4,6 +4,19 @@ TWRP 3.7.1 (twrp-14.1) for the onn. 11 Tablet Pro: Qualcomm SM6225 (`khaje`, pla
 GKI 5.15 (android13-5.15), boot header v4, Virtual A/B with a separate `recovery_a/b` partition.
 It is meant as a debugging and log-collection recovery.
 
+## Part of the onn11TabletPro project
+
+| Repository | Branch | Contents |
+|---|---|---|
+| [android_manifest](https://github.com/kewb/android_manifest) | twrp-14.1 | local manifest for this TWRP build |
+| [android_device_boe_onn11tabletpro](https://github.com/kewb/android_device_boe_onn11tabletpro) | twrp-14.1 | this TWRP device tree |
+| [android_vendor_boe_onn11tabletpro](https://github.com/kewb/android_vendor_boe_onn11tabletpro) | lineage-23.2 | vendor tree |
+| [android_kernel_boe_sm6225](https://github.com/kewb/android_kernel_boe_sm6225) | lineage-23.2 | kernel source |
+| [onn11tabletpro_firmware_tools](https://github.com/kewb/onn11tabletpro_firmware_tools) | main | firmware tools |
+
+The TWRP image carries no kernel: it boots with the kernel from `boot_<slot>`, so no kernel
+source is owed for it.
+
 ## Status (tested on the device, 2026-12-08)
 
 | | |
