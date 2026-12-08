@@ -1,0 +1,39 @@
+# onn11TabletPro recovery fstab.
+# Logical + physical entries are taken from stock 049 vendor_boot first_stage_ramdisk/fstab.default.
+# Logical partitions have erofs and ext4 lines: onn. 049 is ext4, the ColorOS 17 super is erofs.
+# AVB flags are dropped here: TWRP only mounts these read-only for inspection.
+# /persist (calibration, keys) and /metadata (FBE keys, VAB snapshot state) are ro on purpose.
+
+#<src>        <mnt_point>     <type>  <mnt_flags>                 <fs_mgr_flags>
+system        /system         erofs   ro                          wait,slotselect,logical
+system        /system         ext4    ro,barrier=1,discard        wait,slotselect,logical
+system_ext    /system_ext     erofs   ro                          wait,slotselect,logical
+system_ext    /system_ext     ext4    ro,barrier=1,discard        wait,slotselect,logical
+product       /product        erofs   ro                          wait,slotselect,logical
+product       /product        ext4    ro,barrier=1,discard        wait,slotselect,logical
+vendor        /vendor         erofs   ro                          wait,slotselect,logical
+vendor        /vendor         ext4    ro,barrier=1,discard        wait,slotselect,logical
+vendor_dlkm   /vendor_dlkm    erofs   ro                          wait,slotselect,logical
+vendor_dlkm   /vendor_dlkm    ext4    ro,barrier=1,discard        wait,slotselect,logical
+system_dlkm   /system_dlkm    erofs   ro                          wait,slotselect,logical
+system_dlkm   /system_dlkm    ext4    ro,barrier=1,discard        wait,slotselect,logical
+odm           /odm            erofs   ro                          wait,slotselect,logical
+odm           /odm            ext4    ro,barrier=1,discard        wait,slotselect,logical
+
+/dev/block/by-name/metadata              /metadata          f2fs    ro,noatime,nosuid,nodev     wait,check,formattable
+/dev/block/bootdevice/by-name/userdata   /data              f2fs    noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier,inlinecrypt  latemount,wait,check,formattable,quota,reservedsize=128M,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0,metadata_encryption=aes-256-xts:wrappedkey_v0,keydirectory=/metadata/vold/metadata_encryption,checkpoint=fs
+/dev/block/bootdevice/by-name/persist    /persist           ext4    ro,noatime,nosuid,nodev,barrier=1   wait
+/dev/block/bootdevice/by-name/misc       /misc              emmc    defaults                         defaults
+
+# Raw images (backup only)
+/dev/block/bootdevice/by-name/boot        /boot        emmc  defaults  slotselect
+/dev/block/bootdevice/by-name/init_boot   /init_boot   emmc  defaults  slotselect
+/dev/block/bootdevice/by-name/vendor_boot /vendor_boot emmc  defaults  slotselect
+/dev/block/bootdevice/by-name/recovery    /recovery    emmc  defaults  slotselect
+/dev/block/bootdevice/by-name/dtbo        /dtbo        emmc  defaults  slotselect
+/dev/block/bootdevice/by-name/vbmeta      /vbmeta      emmc  defaults  slotselect
+/dev/block/bootdevice/by-name/vbmeta_system /vbmeta_system emmc defaults slotselect
+
+# External storage
+/devices/platform/soc/4784000.sdhci/mmc_host*          /external_sd  vfat  defaults  voldmanaged=sdcard1:auto
+/devices/platform/soc/*.ssusb/*.dwc3/xhci-hcd.*.auto*  /usb_otg      vfat  defaults  voldmanaged=usbotg:auto

@@ -1,0 +1,18 @@
+# onn11TabletPro TWRP debug helpers.
+# Imported from init.recovery.qcom.rc. Read-only: collects logs, writes nothing to the device's partitions.
+
+
+on boot
+    setprop sys.usb.config adb
+    # pstore (ramoops_region with pmsg in the khaje DTB) keeps the previous boot's
+    # kernel log and pmsg (logcat) across a warm reset.
+    mkdir /sys/fs/pstore
+    mount pstore pstore /sys/fs/pstore
+    start onn11_lastlogs
+
+service onn11_lastlogs /system/bin/sh /system/bin/onn11-lastlogs.sh
+    user root
+    group root
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0

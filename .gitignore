@@ -1,0 +1,14 @@
+# build output
+out/
+
+# images, archives, binaries, keys: never committed
+*.img
+*.zip
+*.lz4
+*.cpio
+*.so
+*.ko
+*.bin
+*.pem
+*.key
+*.jar

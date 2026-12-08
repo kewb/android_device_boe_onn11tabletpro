@@ -1,0 +1,4 @@
+ro.board.platform=bengal
+ro.boot.dynamic_partitions=true
+# Debug recovery: adb without key prompt (recovery only, nothing in Android changes)
+ro.adb.secure=0

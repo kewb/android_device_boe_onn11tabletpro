@@ -1,0 +1,6 @@
+# Recovery image only: this policy is compiled into the TWRP ramdisk's /sepolicy and is never
+# loaded by Android. Under enforcing, TWRP 3.7.1 cannot set its properties, create mount points
+# in / or write /etc/additional.fstab, and aborts in a 5 s restart loop with no UI
+# (test 1, 2026-12-08). The recovery policy also denies init `setenforce`, so an rc write
+# cannot be used instead.
+permissive recovery;
